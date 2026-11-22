@@ -1,0 +1,9 @@
+---
+description: Pravidla pro vývoj balíčku sloukapetr/fio-laravel-package (Fio API bankovnictví)
+globs: src/**,config/**,tests/**,README.md,CHANGELOG.md,composer.json
+alwaysApply: true
+---
+
+Pravidla: @.ai/rules/package.md
+Fio API (výtah z dokumentace): @.ai/specs/fio/README.md
+Přehled úkolů: @.ai/tasks/README.md

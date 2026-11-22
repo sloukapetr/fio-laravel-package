@@ -1,0 +1,18 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Bank statement fixtures must stay byte-exact (fixed-width records, windows-1250, CRLF)
+/tests/fixtures/** -text
+
+/.github export-ignore
+/tests export-ignore
+/vendor export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/phpunit.xml export-ignore
+/pint.json export-ignore
+/.phpunit.cache export-ignore
+/.ai export-ignore
+/.cursor export-ignore
+/AGENTS.md export-ignore
+/RELEASE_* export-ignore

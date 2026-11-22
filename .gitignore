@@ -1,0 +1,11 @@
+/vendor/
+/composer.lock
+.phpunit.result.cache
+.phpunit.cache/
+.env
+.env.*
+auth.json
+.phpactor.json
+
+# Raw bank data from real accounts (never commit; anonymized copies go to tests/fixtures/)
+/.ai/samples/

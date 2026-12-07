@@ -1,0 +1,57 @@
+{
+  "accountStatement": {
+    "info": {
+      "accountId": "2000000018",
+      "bankId": "2010",
+      "currency": "CZK",
+      "iban": "CZ8120100000002000000018",
+      "bic": "FIOBCZPPXXX",
+      "openingBalance": 100.00,
+      "closingBalance": 1580.02,
+      "dateStart": "2026-11-01+0100",
+      "dateEnd": "2026-11-20+0100",
+      "yearList": 2026,
+      "idList": 10,
+      "idFrom": 3000000010,
+      "idTo": 3000000012,
+      "idLastDownload": null
+    },
+    "transactionList": {
+      "transaction": [
+        {
+          "column22": {"value": 3000000010, "name": "ID pohybu", "id": 22},
+          "column0": {"value": "2026-11-01+0100", "name": "Datum", "id": 0},
+          "column1": {"value": 1500.00, "name": "Objem", "id": 1},
+          "column14": {"value": "CZK", "name": "Měna", "id": 14},
+          "column2": {"value": "1000000005", "name": "Protiúčet", "id": 2},
+          "column10": {"value": "Firma A s.r.o.", "name": "Název protiúčtu", "id": 10},
+          "column3": {"value": "0100", "name": "Kód banky", "id": 3},
+          "column4": null,
+          "column5": {"value": "2026001", "name": "VS", "id": 5},
+          "column8": {"value": "Příjem převodem uvnitř banky", "name": "Typ", "id": 8},
+          "column16": {"value": "Platba 1", "name": "Zpráva pro příjemce", "id": 16},
+          "column17": {"value": 4000000010, "name": "ID pokynu", "id": 17}
+        },
+        {
+          "column22": {"value": 3000000011, "name": "ID pohybu", "id": 22},
+          "column0": {"value": "2026-11-10+0100", "name": "Datum", "id": 0},
+          "column1": {"value": -20.00, "name": "Objem", "id": 1},
+          "column14": {"value": "CZK", "name": "Měna", "id": 14},
+          "column2": {"value": "1000000005", "name": "Protiúčet", "id": 2},
+          "column3": {"value": "0100", "name": "Kód banky", "id": 3},
+          "column8": {"value": "Platba převodem uvnitř banky", "name": "Typ", "id": 8},
+          "column16": {"value": "Platba 2", "name": "Zpráva pro příjemce", "id": 16},
+          "column17": {"value": 4000000011, "name": "ID pokynu", "id": 17}
+        },
+        {
+          "column22": {"value": 3000000012, "name": "ID pohybu", "id": 22},
+          "column0": {"value": "2026-11-20+0100", "name": "Datum", "id": 0},
+          "column1": {"value": 0.02, "name": "Objem", "id": 1},
+          "column14": {"value": "CZK", "name": "Měna", "id": 14},
+          "column8": {"value": "Připsaný úrok", "name": "Typ", "id": 8},
+          "column17": {"value": 4000000012, "name": "ID pokynu", "id": 17}
+        }
+      ]
+    }
+  }
+}

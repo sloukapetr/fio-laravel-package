@@ -25,7 +25,7 @@
 - URLs and formats still match `.ai/specs/fio/API_Bankovnictvi.pdf`; if Fio published a new version, download it and diff the summary.
 - Error mapping (404, 409, 413, 422, 500, timeout) is covered by tests.
 - No test or log output contains the token or a full `fioapi.fio.cz` URL with a token.
-- One manual smoke test with a real read-only token (`php artisan fio:check`) before tagging.
+- One manual smoke test with a real read-only token (`php artisan fio:check`) before tagging, if a token is available. Otherwise list the "Neověřeno" section of `.ai/specs/fio/README.md` as known limitations in the release notes.
 
 ## Release
 

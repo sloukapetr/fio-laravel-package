@@ -55,7 +55,8 @@ Dokumentace: `.ai/specs/fio/API_Bankovnictvi.pdf` (verze 1.9, 16. 10. 2025) a v�
 - Po každé změně `composer test` a `vendor/bin/pint --test`. Všechny testy musí projít.
 - HTTP vždy přes `Http::fake()`, nikdy skutečné volání Fio API. Čekání throttlu přes `Sleep::fake()`.
 - Testy `test_…` ve třídách (PHPUnit styl jako moneta a comgate).
-- Fixtures odvozuj z reálných odpovědí v `.ai/samples/` (mimo git), anonymizované ulož do `tests/fixtures/`. Do gitu nikdy nesmí jít skutečné číslo účtu, jméno, zpráva ani token. Vlastní účet `2000000018/2010`, protiúčet `1000000005/0100`, token v testech `str_repeat('a', 64)`.
+- Fixtures odvozuj z reálných odpovědí v `.ai/samples/` (mimo git), anonymizované ulož do `tests/fixtures/`. Do gitu nikdy nesmí jít skutečné číslo účtu, jméno, zpráva ani token.
+- **Dokud reálné vzorky nejsou** (Petr nemá účet u Fio): fixture sestav podle příkladu v PDF, na první řádek (nebo do sousedního `*.source.md`) napiš kapitolu, ze které vychází, a místo zapiš do sekce „Neověřeno“ ve výtahu. Kde dokumentace připouští dva tvary, testuj oba. Vlastní účet `2000000018/2010`, protiúčet `1000000005/0100`, token v testech `str_repeat('a', 64)`.
 
 ## Vydání
 - Postup v `RELEASE_CHECKLIST.md`, release notes do `RELEASE_NOTES_vX.Y.Z.md`.

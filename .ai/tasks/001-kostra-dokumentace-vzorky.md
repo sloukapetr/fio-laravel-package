@@ -31,13 +31,14 @@ Repo má oficiální dokumentaci Fio API, reálné vzorové odpovědi (mimo git)
    ];
    ```
 4. Prázdný `FioServiceProvider` (config, publish tag `fio-config`), `Facades/Fio` (zatím bez metod), `phpunit.xml`, `pint.json`, `LICENSE`, `tests/TestCase.php`, test načtení configu.
-5. Projdi vzorové odpovědi v `.ai/samples/` (ruční krok 2) a doplň do `.ai/specs/fio/README.md` sekci „Ověřeno na reálných odpovědích (datum)“:
+5. **Jen když existuje `.ai/samples/`** (ruční krok 2 je volitelný – Petr zatím nemá účet u Fio): projdi vzorové odpovědi a doplň do `.ai/specs/fio/README.md` sekci „Ověřeno na reálných odpovědích (datum)“:
    - které přípony fungují (soubor existuje a není chybová stránka),
    - přesný tvar `column0`, `dateStart`, `dateEnd` (řetězec, nebo ms),
    - tvar odpovědi `lastStatement`,
    - typy hodnot ve sloupcích (`column22` číslo nebo řetězec, `column3` s nulami na začátku…),
    - text těla u chybového tokenu (500).
-   Do výtahu nepiš žádná skutečná čísla účtů, jména ani částky.
+   Do výtahu nepiš žádná skutečná čísla účtů, jména ani částky. Ověřené řádky smaž ze sekce „Neověřeno“.
+   Bez vzorků: projdi v PDF příklady odpovědí (kap. 5.3, 6, 8) a doplň do sekce „Neověřeno“ ve výtahu, co z nich plyne a co zůstává otevřené.
 6. `README.md` (krátký, anglicky): k čemu balíček je, instalace, odkaz na dokumentaci Fio, varování o tokenu v URL.
 
 ## Nedělat
@@ -47,7 +48,7 @@ Repo má oficiální dokumentaci Fio API, reálné vzorové odpovědi (mimo git)
 ## Hotovo když
 - `composer validate --strict`, `composer test` a `vendor/bin/pint --test` projdou.
 - `git status` neukazuje nic z `.ai/samples/`.
-- Body OVĚŘIT ve výtahu jsou potvrzené, nebo je ve shrnutí napsané, co ve vzorcích chybí.
+- Body OVĚŘIT jsou buď potvrzené vzorky, nebo zapsané v sekci „Neověřeno“ ve výtahu.
 
 ## Ruční kroky pro Petra
 1. **Dokumentace** (PowerShell):
@@ -58,7 +59,7 @@ Repo má oficiální dokumentaci Fio API, reálné vzorové odpovědi (mimo git)
    Invoke-WebRequest https://www.fio.cz/docs/cz/struktura-abo.pdf -OutFile .ai\specs\fio\struktura-abo-import.pdf
    ```
    (`struktura-abo.pdf` popisuje vstupní ABO soubor pro import plateb.) Do `.ai\specs\fio\xsd\` ulož i `importIB.xsd` a `responseImportIB.xsd` – odkazy jsou v PDF v kapitole 6 (import platebních příkazů).
-2. **Vzorové odpovědi** z tvého Fio účtu. Ve Fio internetbankingu vytvoř token „Pouze sledovat účet“ (Nastavení → API), počkej 5 minut. Pak (skript čeká 31 s mezi dotazy; token se nikam neukládá):
+2. **Vzorové odpovědi (volitelné – až bude k dispozici token Fio, vlastní nebo od zákazníka).** Ve Fio internetbankingu vytvoř token „Pouze sledovat účet“ (Nastavení → API), počkej 5 minut. Pak (skript čeká 31 s mezi dotazy; token se nikam neukládá):
    ```powershell
    $sec = Read-Host "Fio token (jen ke čtení)" -AsSecureString
    $t = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))

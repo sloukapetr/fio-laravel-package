@@ -40,7 +40,7 @@ Aplikace pošle do Fio dávku platebních příkazů (tuzemské, europlatby, zah
 - `composer validate --strict` a `vendor/bin/pint --test` projdou.
 
 ## Ruční kroky pro Petra
-- Volitelně jedna zkouška naostro: token typu „Sledování účtu a zadávání platebních a inkasních příkazů“, dávka s jedním příkazem 1 Kč na tvůj jiný účet přes `php artisan tinker`. Odpověď (bez tokenu) ulož do `.ai/samples/import-ok.xml`. Dávku pak v internetbankingu **neautorizuj a smaž**. Stejně zkus token jen ke čtení → `.ai/samples/import-readonly-token.xml`.
+- Volitelně (jen s přístupem k účtu u Fio) jedna zkouška naostro: token typu „Sledování účtu a zadávání platebních a inkasních příkazů“, dávka s jedním příkazem 1 Kč na tvůj jiný účet přes `php artisan tinker`. Odpověď (bez tokenu) ulož do `.ai/samples/import-ok.xml`. Dávku pak v internetbankingu **neautorizuj a smaž**. Stejně zkus token jen ke čtení → `.ai/samples/import-readonly-token.xml`.
 
 ## Po dokončení
 Stav do `.ai/tasks/README.md`, CHANGELOG, shrnutí, necommitovat.

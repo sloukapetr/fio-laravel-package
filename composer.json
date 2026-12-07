@@ -1,0 +1,69 @@
+{
+    "name": "sloukapetr/fio-laravel-package",
+    "description": "Laravel package for the Fio banka API (transactions, official statements) and the fio driver for sloukapetr/bank-core-laravel-package.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "fio",
+        "fio-banka",
+        "banking",
+        "transactions",
+        "statements",
+        "bank-core-laravel-package"
+    ],
+    "homepage": "https://github.com/sloukapetr/fio-laravel-package",
+    "support": {
+        "issues": "https://github.com/sloukapetr/fio-laravel-package/issues",
+        "source": "https://github.com/sloukapetr/fio-laravel-package"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../bank-core-laravel-package",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^13.0",
+        "illuminate/http": "^13.0",
+        "illuminate/support": "^13.0",
+        "sloukapetr/bank-core-laravel-package": "^1.0@dev"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "orchestra/testbench": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SloukaPetr\\Fio\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SloukaPetr\\Fio\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SloukaPetr\\Fio\\FioServiceProvider"
+            ],
+            "aliases": {
+                "Fio": "SloukaPetr\\Fio\\Facades\\Fio"
+            }
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "lint": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

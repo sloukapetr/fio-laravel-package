@@ -4,6 +4,8 @@ Zdroj pravdy: `API_Bankovnictvi.pdf` v této složce (Fio banka, **verze 1.9 z 1
 
 Výtah připravil Claude 20. 11. 2026.
 
+**Stav vzorků (22. 11. 2026):** Petr nemá účet u Fio, reálné odpovědi API zatím nejsou. Balíček se staví **podle dokumentace a jejích příkladů**. Body OVĚŘIT zůstávají otevřené do prvního reálného tokenu (zákazník nebo vlastní účet) a parsery musí snést oba možné tvary, kde to jde (např. datum jako řetězec i jako ms). Seznam neověřených míst vede sekce „Neověřeno“ na konci tohoto souboru.
+
 ## Token
 - 64znakový token vytváří oprávněná osoba v internetovém bankovnictví: **Nastavení → API** (kap. 2–3). Jeden token = jeden účet.
 - Pro čtení stačí typ „Pouze sledovat účet“. Pro zadávání plateb je potřeba typ „Sledování účtu a zadávání platebních a inkasních příkazů“ (kap. 6).
@@ -32,7 +34,7 @@ Výtah připravil Claude 20. 11. 2026.
 ### Formáty
 - Pohyby: CSV, GPC, HTML, JSON, OFX, Fio XML.
 - Výpisy (`by-id`): CSV, GPC, HTML, JSON, OFX, XML (Fio), PDF, MT940 (STA), ČBA XML (camt.053), SBA XML (camt.053). ČBA i SBA XML vycházejí z `camt.053.001.02`.
-- Přípony v příkladech dokumentu: `transactions.xml`, `transactions.cba_xml`. Ostatní (`json`, `csv`, `gpc`, `html`, `ofx`, `pdf`, `sta`, `sba_xml`) dokument jako příklad URL neuvádí. **OVĚŘIT** reálným dotazem. Přípony `json` a `gpc` používají i známé knihovny (h4kuna/fio, fiobank), takže je bereme jako pravděpodobné.
+- Přípony v příkladech dokumentu: `transactions.xml`, `transactions.cba_xml`. Ostatní (`json`, `csv`, `gpc`, `html`, `ofx`, `pdf`, `sta`, `sba_xml`) dokument jako příklad URL neuvádí. **OVĚŘIT** reálným dotazem. Kap. 5.3.1.7 říká, že MT940 se generuje s příponou STA a jen pro výpisy; že `transactions.sta` vrátí soubor, PDF neukazuje. Přípony `json` a `gpc` používají i známé knihovny (h4kuna/fio, fiobank), takže je bereme jako pravděpodobné.
 
 ### Odpověď JSON (kap. 5.3.1)
 ```
@@ -109,10 +111,10 @@ Sloupce 11, 13, 15, 19, 20, 21, 23, 24 dokument nepopisuje → jen do `raw`.
 | `T2Transaction` (europlatba) | `accountFrom`, `currency` (EUR), `amount`, `accountTo` (IBAN, 34x), `date`, `benefName` (35e) | `bic`, `benefStreet`, `benefCity`, `benefCountry`, `remittanceInfo1–3`, `ks`, `vs`, `ss`, `comment`, `paymentType` (431008 standardní, 431009 prioritní, 431018 okamžitá); `paymentReason` jen u účtů pobočky zahraniční banky v SR nad 50 000 EUR |
 | `ForeignTransaction` (zahraniční) | `accountFrom`, `currency`, `amount`, `accountTo` (34x), `bic` (11!x), `date`, `benefName`, `benefStreet`, `benefCity`, `benefCountry`, `remittanceInfo1`, `detailsOfCharges` (470501 OUR, 470502 BEN, 470503 SHA), `paymentReason` (3!n) | `comment`, `remittanceInfo2–4` |
 
-Délky volitelných polí (`vs`, `messageForRecipient`, `comment`…) a přesné pořadí elementů: z `importIB.xsd`. **OVĚŘIT** – XSD stáhnout do `.ai/specs/fio/xsd/` (adresu uvádí dokumentace v kap. 6).
+Pořadí elementů je v `importIB.xsd`, délky typů v `fio_xml_type.xsd` (obojí staženo 22. 11. 2026 do `.ai/specs/fio/xsd/`, adresy z kap. 6). `ks` max. 4, `vs` a `ss` max. 10, `messageForRecipient` a `comment` max. 140, `benefName` (`string_50_type`) max. 50, `remittanceInfo` max. 35. PDF u `accountFrom` uvádí `16n` (příklad má 7 číslic), XSD typ `account_fio_type` je 1–10 číslic.
 
 ### Odpověď importu
-- Vždy XML podle `responseImportIB.xsd`: `errorCode`, `idInstruction` (číslo dávky), `status` (`ok`, `error`, `warning`), seznam `error`/`warning`/`fatal` hlášek, `sumDebet`, `sumCredit`. Kořenový element a detail hlášek u jednotlivých příkazů dokument přesně neuvádí → **OVĚŘIT** na reálné odpovědi.
+- Vždy XML podle `responseImportIB.xsd` (staženo do `.ai/specs/fio/xsd/`): kořen `responseImport`. V `result` je `errorCode`, `idInstruction` (0..n, číslo dávky), `status` (`ok`, `error`, `warning`, `fatal`), `message` (0..n) a volitelně `sums/sum` (`sumCredit`, `sumDebet`, atribut `id`). Hlášky k jednotlivým příkazům jsou `ordersDetails/detail` (atribut `id`) → `messages/message` (text, atributy `status` a `errorCode`). Živá odpověď importu pořád **OVĚŘIT** — schéma není ukázka z banky.
 - `errorCode`: `0` přijato, `1` chyby při kontrole příkazů, `2` varování (chybně vyplněné hodnoty), `11` syntaktická chyba, `12` prázdný import, `13` soubor nad 2 MB, `14` prázdný soubor.
 - `status`: `error` = hrubá chyba, dávka se nepřijme; `warning` = něco nesouhlasí (např. měna platby a účtu), příkazy **jsou přijaty**; `fatal` = chyba banky, vše odmítnuto.
 - Mapování na jádro: `0`/`ok` → `PaymentStatus::AwaitingAuthorization`; `2`/`warning` → `AcceptedWithWarnings` (také čeká na autorizaci); ostatní → `PaymentRejected` s hláškami. `bankReference` = `idInstruction`.
@@ -129,3 +131,28 @@ Délky volitelných polí (`vs`, `messageForRecipient`, `comment`…) a přesné
 ## Související dokumenty
 - `struktura-abo.pdf` (https://www.fio.cz/docs/cz/struktura-abo.pdf) popisuje **jen vstupní** ABO soubor pro zadávání plateb, ne výpisy. Struktura GPC výpisu (věty 074/075) je v `API_Bankovnictvi.pdf`, kap. 5.3.1.3; MT940 v 5.3.1.7; ČBA/SBA XML v 5.3.1.8–9.
 - XSD: dokument je od verze 1.7.1 neodkazuje jako funkční (pro JSON nejsou potřeba).
+
+## Ověřeno na reálných odpovědích (22. 11. 2026)
+
+Složka `.ai/samples/` v repu není. Živé API se nevolalo, takže žádný bod níže není potvrzený z účtu.
+
+Z PDF 1.9, ne z banky:
+
+- Příklady JSON v kap. 5.3.1.6 mají `dateStart`, `dateEnd` a `column0.value` jako číslo v milisekundách. Tabulka atributů ve stejné kapitole uvádí řetězec `rrrr-mm-dd+GMT`.
+- Ve stejném příkladu jsou `column22`, `column1` a `column17` JSON čísla, `column3` je řetězec (v příkladu bez vodicí nuly), `column4` je řetězec s vodicí nulou. Prázdný sloupec je `null`.
+- `GET /lastStatement/{token}/statement` má v PDF jen URL, ne tělo odpovědi.
+- Kap. 8 u HTTP 500 popisuje význam (token neexistuje nebo není aktivní). Text těla neuvádí.
+
+Pořád **OVĚŘIT** na živé odpovědi (ruční krok 2): které přípony vrací soubor a ne chybovou stránku, přesný tvar data, tělo `lastStatement`, typ `column22` a vodicí nuly u `column3`, text těla při neplatném tokenu (500). Do tohoto výtahu nepatří čísla účtů, jména ani částky.
+
+## Neověřeno (maže se po ověření na reálném tokenu)
+| Místo | Co předpokládáme | Zdroj předpokladu | Ověřit jak |
+|---|---|---|---|
+| Přípony `json`, `gpc`, `sta`, `sba_xml`, `csv`, `html`, `ofx`, `pdf` | fungují jako `xml` a `cba_xml` | seznam formátů v PDF, veřejné knihovny | skript z úkolu 001, ruční krok 2 |
+| Datum v JSON (`column0`, `dateStart`, `dateEnd`) | číslo v ms **nebo** řetězec `rrrr-mm-dd+GMT` – parser umí obojí | kap. 5.3.1.6 (příklad ms, tabulka řetězec) | skript z úkolu 001 |
+| Typy sloupců (`column22` číslo/řetězec, vodicí nuly `column3`) | jako v příkladu PDF, parser přijme obojí | kap. 5.3.1.6 | skript z úkolu 001 |
+| Odpověď `lastStatement` | text `rok,číslo` | – (PDF tělo neuvádí) | skript z úkolu 001 |
+| Tělo odpovědi při neplatném tokenu (500) | nečte se, mapuje se jen stav | kap. 8 | skript z úkolu 001 |
+| Živá odpověď importu | podle `responseImportIB.xsd` | XSD | úkol 006, ruční krok |
+| Import s tokenem jen ke čtení | odmítnutí (kód neznámý) | – | úkol 006, ruční krok |
+| XML karetních transakcí | podle příkladu v PDF | kap. 5.3.2 | účet s terminálem |

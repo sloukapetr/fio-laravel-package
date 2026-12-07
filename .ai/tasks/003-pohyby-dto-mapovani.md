@@ -5,7 +5,7 @@ Aplikace stáhne pohyby za období nebo od poslední zarážky a dostane typovan
 
 ## Kontext
 - Výtah `.ai/specs/fio/README.md`: tabulka čtecích URL, „Odpověď JSON“, tabulka sloupců, sekce „Ověřeno na reálných odpovědích“ (z úkolu 001).
-- Vzorky v `.ai/samples/periods.json` a `by-id-*.json` (mimo git). Fixtures z nich anonymizuj do `tests/fixtures/` (účet `2000000018/2010`, protiúčty `1000000005/0100` atd., jména „Firma A s.r.o.“, zprávy „Platba 1“…, částky můžeš ponechat, ale zachovej různé tvary: celé číslo, desetinné, záporné, malé `0.02`).
+- Vzorky v `.ai/samples/periods.json` a `by-id-*.json` (mimo git), **pokud existují**; jinak fixtures sestav podle příkladů JSON v PDF (kap. 5.3.1) podle pravidla v `.ai/rules/package.md`. Fixtures ulož do `tests/fixtures/` (účet `2000000018/2010`, protiúčty `1000000005/0100` atd., jména „Firma A s.r.o.“, zprávy „Platba 1“…, částky můžeš ponechat, ale zachovej různé tvary: celé číslo, desetinné, záporné, malé `0.02`).
 - Zarážka `last`: Fio ji posune při každé neprázdné odpovědi.
 
 ## Kroky

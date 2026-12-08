@@ -17,21 +17,12 @@
         "issues": "https://github.com/sloukapetr/fio-laravel-package/issues",
         "source": "https://github.com/sloukapetr/fio-laravel-package"
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../bank-core-laravel-package",
-            "options": {
-                "symlink": true
-            }
-        }
-    ],
     "require": {
         "php": "^8.3",
         "illuminate/console": "^13.0",
         "illuminate/http": "^13.0",
         "illuminate/support": "^13.0",
-        "sloukapetr/bank-core-laravel-package": "^1.0@dev"
+        "sloukapetr/bank-core-laravel-package": "^1.0"
     },
     "require-dev": {
         "laravel/pint": "^1.0",

@@ -6,23 +6,11 @@ The package does not decide who may call the API. The application does.
 
 ## Installation
 
-`sloukapetr/bank-core-laravel-package` is not on Packagist. Point Composer at a local checkout (the branch alias `1.0.x-dev` satisfies `^1.0`; with `minimum-stability: stable` the constraint needs `@dev`):
-
-```json
-{
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../bank-core-laravel-package",
-            "options": { "symlink": true }
-        }
-    ],
-    "require": {
-        "sloukapetr/bank-core-laravel-package": "^1.0@dev",
-        "sloukapetr/fio-laravel-package": "^1.0"
-    }
-}
+```bash
+composer require sloukapetr/fio-laravel-package
 ```
+
+`sloukapetr/bank-core-laravel-package` `^1.0` is installed with it.
 
 Publish the configuration:
 

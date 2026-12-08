@@ -4,7 +4,7 @@ Balíček: `sloukapetr/fio-laravel-package`, namespace `SloukaPetr\Fio`. Laravel
 
 Rozhodnutí Petra (22. 11. 2026): balíček umí všechno, co API dovolí. Kdo smí co použít (např. zda zákazník smí zadávat platby), řeší aplikace – balíček žádná oprávnění neřeší.
 
-Podpora: PHP `^8.3`, Laravel 13 (`illuminate/*: ^13.0`, `orchestra/testbench: ^11.0`), `sloukapetr/bank-core-laravel-package: ^1.0`. CI na PHP 8.3 a 8.5. Vydané verze: zatím žádná. Dodržuj SemVer.
+Podpora: PHP `^8.3`, Laravel 13 (`illuminate/*: ^13.0`, `orchestra/testbench: ^11.0`), `sloukapetr/bank-core-laravel-package: ^1.0`. CI na PHP 8.3 a 8.5. Vydané verze: `1.0.0`. Dodržuj SemVer.
 
 Dokumentace: `.ai/specs/fio/API_Bankovnictvi.pdf` (verze 1.9, 16. 10. 2025) a výtah `.ai/specs/fio/README.md`. Jiný zdroj pravdy o API není. Co v PDF není (ve výtahu „OVĚŘIT“), nevymýšlej: ber tvar z reálných odpovědí v `.ai/samples/` (mimo git), a když tam nejsou, napiš otázku.
 

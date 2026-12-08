@@ -6,6 +6,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-08
+
 ### Added
 
 - Package skeleton: `FioServiceProvider`, `config/fio.php` and the `Fio` facade alias.

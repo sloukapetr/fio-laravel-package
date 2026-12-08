@@ -15,7 +15,7 @@ Stavy: `todo` · `doing` · `done` · `blocked`
 | 005 | Ovladač `fio` pro `bank-core-laravel-package` (pohyby, výpisy, zůstatek), `Fio::fake()`, příkaz `fio:check` | done |
 | 006 | Import platebních příkazů (Fio XML, ABO, pain) a schopnost `Payments` v ovladači | done |
 | 007 | Karetní transakce obchodníka (`merchant`) | done |
-| 008 | Vydání 1.0.0 | todo (po 006 a 007) |
+| 008 | Vydání 1.0.0 | done |
 
 Pořadí: 001 (kdykoli) → `bank-core-laravel-package` 1.0.0 → 002 → 003 → 004 → 005 → 006; 007 kdykoli po 003; pak 008.
 
